@@ -1,0 +1,58 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Copyright (c) 2026 vyboryllm contributors and gosduma-2026-llm-wiki contributors
+
+This work (the narrative content of this repository — files in `docs/`,
+`wiki/`, `infographics/`, `README.md`, and any other documentation written
+by the project) is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License.
+
+You are free to:
+
+  * Share — copy and redistribute the material in any medium or format
+  * Adapt — remix, transform, and build upon the material
+    for any purpose, even commercially.
+
+Under the following terms:
+
+  * Attribution — You must give appropriate credit, provide a link to
+    the license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor
+    endorses you or your use.
+
+  * ShareAlike — If you remix, transform, or build upon the material,
+    you must distribute your contributions under the same license as
+    the original.
+
+  * No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing
+    anything the license permits.
+
+Full legal text:
+    https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Human-readable summary:
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+---
+
+SCOPE
+
+This license applies ONLY to content authored within this project.
+
+  * Source code / scripts (if any) — see `LICENSE` (MIT).
+  * Third-party source documents in `raw/` — NOT licensed by this project.
+    They are cited under fair use / свободное использование in
+    информационных и научных целях; their copyrights remain with their
+    respective authors. When quoting from `raw/`, respect the original
+    authors' rights.
+
+ATTRIBUTION FORMAT (suggested)
+
+When citing or reusing material from this project, use:
+
+    "Gosduma 2026 LLM Wiki", <page path or URL>, CC BY-SA 4.0.
+
+или по-русски:
+
+    «Госдума 2026 — LLM Wiki», <путь или URL страницы>, CC BY-SA 4.0.

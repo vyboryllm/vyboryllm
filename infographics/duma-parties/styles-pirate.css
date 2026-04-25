@@ -1,0 +1,519 @@
+/* ==========================================================================
+   Pirate theme — 1-bit Obra Dinn aesthetic. Чисто ЧБ, без цвета.
+   Накладывается поверх styles.css. Переопределяет цвета, шрифты, границы.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&family=VT323&display=swap');
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --paper: #F5F2E8;
+  --fg: #000000 !important;
+  --bg: #F5F2E8 !important;
+  --muted: rgba(0,0,0,0.55) !important;
+  --accent: #000000 !important;
+  --card: #F5F2E8 !important;
+
+  /* vote-чипы в ЧБ */
+  --yes-bg: #000000;     --yes-fg: #F5F2E8;
+  --no-bg:  #F5F2E8;     --no-fg:  #000000;
+  --abs-bg: #F5F2E8;     --abs-fg: #000000;
+  --mix-bg: #F5F2E8;     --mix-fg: #000000;
+  --skip-bg: #F5F2E8;    --skip-fg: rgba(0,0,0,0.6);
+  --unk-bg: #F5F2E8;     --unk-fg: rgba(0,0,0,0.5);
+  --pend-bg: #F5F2E8;    --pend-fg: #000000;
+
+  --pad: 56px;
+}
+
+/* Сброс скруглений и теней по всему слайду */
+.slide, .slide * {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+
+html, body { background: var(--paper); color: var(--black); }
+
+body {
+  font-family: 'Space Grotesk', 'IBM Plex Sans', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'tnum', 'ss01';
+}
+
+.slide {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  border: 4px solid var(--black);
+  position: relative;
+}
+
+/* ============================================================
+   HEADER / EYEBROW / RADIO-CHIP
+   ============================================================ */
+
+.eyebrow {
+  font-family: 'VT323', 'JetBrains Mono', monospace !important;
+  color: var(--black) !important;
+  opacity: 1 !important;
+  letter-spacing: 0.12em !important;
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  padding: 2px 8px !important;
+  display: inline-block;
+  font-size: 22px !important;
+}
+
+/* ============================================================
+   TITLE SLIDE
+   ============================================================ */
+
+.slide[data-type="title"] {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  padding: var(--pad) !important;
+}
+
+.slide[data-type="title"] .party-name {
+  font-family: 'Archivo Black', 'Space Grotesk', sans-serif !important;
+  font-weight: 900 !important;
+  color: var(--black) !important;
+  letter-spacing: -0.04em !important;
+}
+
+.slide[data-type="title"] .tagline {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 500 !important;
+  color: var(--black) !important;
+  opacity: 0.75 !important;
+  font-size: 20px !important;
+}
+
+.slide[data-type="title"] .hero-num {
+  font-family: 'Archivo Black', sans-serif !important;
+  color: var(--black) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.slide[data-type="title"] .hero-lbl {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 400 !important;
+  color: var(--black) !important;
+  opacity: 0.85 !important;
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+}
+
+.slide[data-type="title"] .hero-lbl strong {
+  font-weight: 800 !important;
+}
+
+/* Breakdown rows */
+.breakdown .bd-head {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: var(--black) !important;
+  opacity: 1 !important;
+  border-bottom: 2px solid var(--black);
+  padding: 0 0 4px 0 !important;
+  margin-bottom: 6px !important;
+  font-size: 14px !important;
+}
+
+.bd-row {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(0,0,0,0.25) !important;
+  border-radius: 0 !important;
+  padding: 8px 4px !important;
+}
+
+.bd-row.full {
+  background: var(--black) !important;
+  color: var(--white) !important;
+}
+
+.bd-row.full .bd-frac,
+.bd-row.full .bd-name {
+  color: var(--white) !important;
+}
+
+.bd-row.some {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0,
+    transparent 3px,
+    rgba(0,0,0,0.14) 3px,
+    rgba(0,0,0,0.14) 6px
+  ) !important;
+}
+
+.bd-row.zero {
+  opacity: 1 !important;
+}
+
+.bd-row.zero .bd-frac {
+  color: rgba(0,0,0,0.35) !important;
+}
+
+.bd-row.zero .bd-name {
+  color: rgba(0,0,0,0.55) !important;
+}
+
+/* Подменяем emoji на ЧБ квадратики (через ::before + hide текст) */
+.bd-row .bd-em {
+  font-size: 0 !important;
+  line-height: 1 !important;
+  position: relative;
+  width: 34px;
+  height: 26px;
+  display: inline-block;
+}
+.bd-row .bd-em::before {
+  content: '■';
+  position: absolute;
+  inset: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bd-row.full .bd-em::before { color: var(--white); }
+.bd-row.zero .bd-em::before { content: '□'; }
+.bd-row.some .bd-em::before { content: '◧'; }
+
+.bd-row .bd-frac {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: var(--black) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+}
+
+.bd-row .bd-name {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--black) !important;
+}
+
+/* Verdict — чёрный бокс с терминальным ">" */
+.slide .verdict {
+  background: var(--black) !important;
+  color: var(--paper) !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  padding: 18px 22px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 16px !important;
+  line-height: 1.45 !important;
+  font-weight: 500 !important;
+  position: relative;
+}
+
+/* ============================================================
+   CATEGORY / MULTI-HEAD
+   ============================================================ */
+
+.slide[data-type="category"] {
+  background: var(--paper) !important;
+  padding-top: 0 !important;
+}
+
+.cat-head {
+  border-bottom: 3px solid var(--black) !important;
+  padding: var(--pad) var(--pad) 20px !important;
+}
+
+.cat-head .emoji {
+  font-size: 0 !important;
+  width: 72px;
+  height: 72px;
+  position: relative;
+  flex-shrink: 0;
+}
+.cat-head .emoji::before {
+  content: '▣';
+  position: absolute;
+  inset: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 64px;
+  line-height: 72px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-head .party-label,
+.multi-head .party-label {
+  font-family: 'VT323', 'JetBrains Mono', monospace !important;
+  background: var(--black) !important;
+  color: var(--paper) !important;
+  padding: 2px 12px !important;
+  display: inline-block !important;
+  letter-spacing: 0.1em !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+}
+
+.cat-head .cat-name,
+.multi-head .multi-title {
+  font-family: 'Archivo Black', sans-serif !important;
+  color: var(--black) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.cat-head .page-chip {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  border: 3px solid var(--black) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  border-radius: 0 !important;
+}
+
+.multi-head {
+  padding: var(--pad) var(--pad) 16px !important;
+  border-bottom: 3px solid var(--black) !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ============================================================
+   LAW CARDS
+   ============================================================ */
+
+.law {
+  background: var(--paper) !important;
+  border: 2px solid var(--black) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 18px !important;
+}
+
+.law .title-line {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: var(--black) !important;
+  font-weight: 600 !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+}
+
+.law .note-line {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: rgba(0,0,0,0.6) !important;
+  font-size: 13px !important;
+}
+
+/* Vote chips: ЧБ с паттернами */
+.vote {
+  border-radius: 0 !important;
+  border: 2px solid var(--black) !important;
+  padding: 4px 10px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  gap: 4px !important;
+}
+
+.vote .em { display: none !important; }
+
+.vote[data-v="YES"] {
+  background: var(--black) !important;
+  color: var(--paper) !important;
+}
+
+.vote[data-v="NO"] {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  font-weight: 900 !important;
+}
+.vote[data-v="NO"] span:not(.em)::before {
+  content: '× ';
+}
+
+.vote[data-v="ABSTAIN"] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--paper) 0, var(--paper) 3px,
+    var(--black) 3px, var(--black) 4px
+  ) !important;
+  color: var(--black) !important;
+}
+.vote[data-v="ABSTAIN"] span:not(.em) {
+  background: var(--paper);
+  padding: 0 3px;
+}
+
+.vote[data-v="MIXED"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--paper) 0, var(--paper) 3px,
+    var(--black) 3px, var(--black) 6px
+  ) !important;
+  color: var(--black) !important;
+}
+.vote[data-v="MIXED"] span:not(.em) {
+  background: var(--paper);
+  padding: 0 3px;
+}
+
+.vote[data-v="SKIP"] {
+  background: var(--paper) !important;
+  color: rgba(0,0,0,0.6) !important;
+  border-style: dashed !important;
+}
+
+.vote[data-v="UNKNOWN"] {
+  background: var(--paper) !important;
+  color: rgba(0,0,0,0.5) !important;
+  border-style: dotted !important;
+}
+
+.vote[data-v="PENDING"] {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  border-style: double !important;
+  border-width: 4px !important;
+}
+
+/* ============================================================
+   SECTIONS (multi-category slide)
+   ============================================================ */
+
+.section-head {
+  font-family: 'Archivo Black', sans-serif !important;
+  color: var(--black) !important;
+  border-bottom: 2px solid var(--black) !important;
+  padding: 0 4px 6px !important;
+  letter-spacing: -0.01em !important;
+}
+
+.section-head .s-emoji {
+  font-size: 0 !important;
+  width: 28px;
+  height: 28px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.section-head .s-emoji::before {
+  content: '▣';
+  position: absolute;
+  inset: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.s-footer {
+  border-top: 2px solid var(--black) !important;
+  padding-top: 10px !important;
+  left: var(--pad) !important;
+  right: var(--pad) !important;
+  bottom: 28px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 13px !important;
+  color: var(--black) !important;
+  font-weight: 500 !important;
+}
+
+.s-footer .src,
+.s-footer .page {
+  color: var(--black) !important;
+}
+
+/* ============================================================
+   OUTRO SLIDE
+   ============================================================ */
+
+.slide[data-type="outro"] {
+  background: var(--paper) !important;
+  color: var(--black) !important;
+  padding: var(--pad) !important;
+}
+
+.slide[data-type="outro"] .eyebrow {
+  font-family: 'VT323', 'JetBrains Mono', monospace !important;
+  color: var(--black) !important;
+  opacity: 1 !important;
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  padding: 2px 8px !important;
+  display: inline-block;
+  letter-spacing: 0.12em !important;
+  font-size: 22px !important;
+}
+
+.slide[data-type="outro"] h2 {
+  font-family: 'Archivo Black', sans-serif !important;
+  color: var(--black) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.slide[data-type="outro"] .share-num {
+  font-family: 'Archivo Black', sans-serif !important;
+  color: var(--black) !important;
+}
+
+.slide[data-type="outro"] .share-lbl {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: var(--black) !important;
+  opacity: 0.9 !important;
+  font-weight: 400 !important;
+}
+
+.slide[data-type="outro"] .verdict {
+  background: var(--black) !important;
+  color: var(--paper) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 22px !important;
+  line-height: 1.45 !important;
+  font-weight: 500 !important;
+  border: 0 !important;
+  padding: 22px !important;
+  backdrop-filter: none !important;
+}
+
+.slide[data-type="outro"] .disclaimer {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: rgba(0,0,0,0.55) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  border-top: 1px solid var(--black);
+  padding-top: 10px;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   PIRATE STAMP (скрытый корабль) — правый нижний угол title/outro
+   Простая ASCII-подпись до появления настоящего лого
+   ============================================================ */
+
+.slide[data-type="title"]::after,
+.slide[data-type="outro"]::after {
+  content: '🏴  ГОСДУМА 2026  ·  ***';
+  position: absolute;
+  right: var(--pad);
+  top: 24px;
+  font-family: 'VT323', 'JetBrains Mono', monospace;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  opacity: 0.7;
+  background: var(--paper);
+  padding: 0 4px;
+}

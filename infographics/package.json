@@ -1,0 +1,17 @@
+{
+  "name": "gosduma-infographics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Генераторы инфографики для Threads-канала Госдума 2026. kit/ — общая инфра (Puppeteer runner, базовые стили, хелперы). Карусели — тематические папки, импортирующие kit.",
+  "scripts": {
+    "duma-parties": "node duma-parties/render.js",
+    "duma-parties:pirate": "THEME=pirate node duma-parties/render.js",
+    "duma-parties:parse": "node duma-parties/parse.js",
+    "2021-elections": "node 2021-elections/render.js",
+    "all": "npm run duma-parties && npm run 2021-elections"
+  },
+  "dependencies": {
+    "puppeteer": "^24.15.0"
+  }
+}

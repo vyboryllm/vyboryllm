@@ -1,0 +1,40 @@
+/* ==========================================================================
+   kit/base.css — базовый слой для всех каруселей infographics/.
+   Каждая тематическая карусель линкует этот файл + собственный styles.css
+   (который переопределяет палитру под свою тему и добавляет свои data-type).
+   ========================================================================== */
+
+:root {
+  /* Viewport Threads 4:5 — фиксирован. Puppeteer рендерит ровно 1080×1350. */
+  --w: 1080px;
+  --h: 1350px;
+  --pad: 64px;
+
+  /* Нейтральная палитра. Конкретные карусели могут переопределять. */
+  --bg: #F5F3EE;
+  --fg: #1A1A1A;
+  --muted: #6B6B6B;
+  --card: #FFFFFF;
+  --accent: #1A1A1A;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', Roboto, sans-serif;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+.slide {
+  width: var(--w);
+  height: var(--h);
+  background: var(--bg);
+  color: var(--fg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}

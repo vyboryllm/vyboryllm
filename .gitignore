@@ -1,0 +1,16 @@
+.DS_Store
+.obsidian/workspace*
+.obsidian/cache
+*.swp
+*.swo
+
+# Node (infographics/duma-carousels и другие JS-проекты)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Сгенерированные PNG/JPG — артефакты, не версионируются (см. CLAUDE.md)
+publications/*
+!publications/README.md
