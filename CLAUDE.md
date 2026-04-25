@@ -54,6 +54,8 @@ wiki/concepts/         — Концепции и термины (ДЭГ, умн�
 wiki/analyses/         — Анализ из запросов и сравнений.
 infographics/          — Код генераторов инфографики (монорепо): kit/ общая инфра + папка на каждую карусель.
 publications/          — Готовые PNG/JPG, сгенерированные из infographics/. Не версионируются (.gitignore).
+spec-driven-development/ — Фреймворк SDD: правила и шаблоны для задач, требующих формальной спецификации до реализации (см. ниже).
+specs/                 — Спеки конкретных инициатив, созданные по фреймворку SDD. Появляется по мере необходимости.
 CLAUDE.md              — Этот файл. Схема и конвенции.
 LICENSE                — MIT, покрывает код/скрипты.
 LICENSE-CONTENT        — CC BY-SA 4.0, покрывает docs/, wiki/, infographics/, publications/, README.md.
@@ -66,6 +68,31 @@ LICENSE-CONTENT        — CC BY-SA 4.0, покрывает docs/, wiki/, infogr
 Как запустить: `cd infographics && npm install && npm run <карусель>`. Скрипты перечислены в `infographics/package.json`. Подробнее в `infographics/README.md`.
 
 Как добавить новую карусель: создать `infographics/<slug>/` с `data.json`, `template.html` (линкует `../kit/base.css` + `styles.css`), `styles.css`, `render.js` (импорт `renderCarousel` из `../kit/runner.js`, `OUT_DIR = join(ROOT, 'publications', '<slug>')`), добавить скрипт в корневой `package.json`.
+
+## Spec-Driven Development (SDD)
+
+Папка `spec-driven-development/` содержит фреймворк формальной спецификации, портированный из родственного проекта `miracle-psp`. Полное описание — `spec-driven-development/framework.md`. Шаблоны артефактов — `spec-driven-development/templates/`.
+
+**Когда применяем SDD:**
+- Любая инициатива с собственным кодом сложнее одной карусели: публичный сайт vyboryllm, бэкенд-сервис, агрегатор данных, мобильное приложение, бот.
+- Крупная контентная инициатива с несколькими доменами и зависимостями (например, переход вики на новую таксономию или миграция формата страниц).
+- Любая работа, где «WHAT/WHY» нужно зафиксировать **до** того, как агент начнёт реализацию.
+
+**Когда НЕ применяем:**
+- Обычная работа в `wiki/` — ingest, query, lint, обновление страниц. Эти процессы описаны в разделе «Рабочие процессы» этого файла, своих спеков не требуют.
+- Создание/правка отдельной карусели в `infographics/` — это контент-задача, идёт по `data.json` + рендер.
+- Документы в `docs/` (манифест, гайды) — это первичные позиционные тексты, не код.
+
+**Как стартовать SDD-инициативу:**
+1. Прочитать `spec-driven-development/framework.md` целиком.
+2. Создать папку `specs/<domain-id>/` (создаётся в корне репо при первом использовании).
+3. Скопировать шаблоны из `spec-driven-development/templates/specs/...` в новую папку.
+4. Пройти фазы 0–6 фреймворка с обязательным апрувом гейтов человеком.
+
+**Адаптация под этот проект:**
+SDD из `miracle-psp` написан под код-проект на NestJS/TypeScript. Часть концепций (Events Emitted, Access Model, dependency-cruiser, NFR по security/audit) применима только к коду; для контентных доменов — игнорируется. Базовые принципы (P-001 spec is source of truth, P-002 отделять WHAT/WHY от HOW, P-008 small modular specs, P-009 hierarchical navigation, P-010 testability-first, P-011 controlled evolution, P-012 no invented facts) применяются всегда.
+
+P-012 особенно важен в нашем контексте: он совпадает с правилом этого CLAUDE.md «не фабриковать ответ при отсутствии источника».
 
 ## Разделение `docs/` vs `wiki/`
 
