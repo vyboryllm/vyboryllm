@@ -4,6 +4,10 @@
 *.swp
 *.swo
 
+# Claude Code — локальные настройки пользователя не коммитим;
+# .claude/commands/ и .claude/agents/ — project-level, в репе.
+.claude/settings.local.json
+
 # Node (infographics/duma-carousels и другие JS-проекты)
 node_modules/
 npm-debug.log*
