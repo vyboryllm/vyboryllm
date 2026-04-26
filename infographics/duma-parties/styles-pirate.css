@@ -505,7 +505,7 @@ body {
 
 .slide[data-type="title"]::after,
 .slide[data-type="outro"]::after {
-  content: '🏴  ГОСДУМА 2026  ·  ***';
+  content: '🏴  vyboryllm';
   position: absolute;
   right: var(--pad);
   top: 24px;

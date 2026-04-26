@@ -107,7 +107,7 @@
 
 ## За бортом вики
 
-Не хватило? Широкая рамка проекта — уже за бортом. Заходи в чат в TG: [***](https://t.me/vyboryllm). См. [[0002-otkrytaya-viki-zakrytyy-politproyekt]], тон — [[brand]].
+Не хватило? Широкая рамка проекта — уже за бортом. Заходи в наш TG-чат: https://t.me/+rQ7ZcstmtvxiNTky. См. [[0002-otkrytaya-viki-zakrytyy-politproyekt]], тон — [[brand]].
 
 ## Удалённые страницы (свёрнуты в voting-results/)
 
