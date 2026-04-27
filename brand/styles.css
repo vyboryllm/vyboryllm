@@ -1,0 +1,122 @@
+/* vyboryllm — brand book templates */
+
+:root {
+  --light: #F5F3EE;
+  --dark: #1A1A1A;
+  --pink: #E89BAB;
+  --pink-dark: #B23A5C;
+  --fg-light: #1A1A1A;
+  --fg-dark: #F5F3EE;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-feature-settings: 'kern', 'liga', 'calt';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#stage {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Variant: square avatar (emoji only) === */
+.avatar-emoji {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+.avatar-emoji.size-1024 { font-size: 440px; }
+.avatar-emoji.size-512 { font-size: 220px; }
+
+.bg-light { background: var(--light); }
+.bg-dark { background: var(--dark); }
+.bg-pink { background: var(--pink); }
+.bg-pink-dark { background: var(--pink-dark); }
+.bg-white { background: #ffffff; }
+.bg-black { background: #000000; }
+
+/* === Variant: horizontal logo (emoji + wordmark) === */
+.logo-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 80px 120px;
+}
+.logo-horizontal .emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 220px;
+  line-height: 1;
+}
+.logo-horizontal .wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+}
+.logo-horizontal .wordmark .vybory {
+  font-size: 180px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.logo-horizontal .wordmark .llm {
+  font-size: 180px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  opacity: 0.6;
+}
+.logo-horizontal.theme-light .wordmark { color: var(--fg-light); }
+.logo-horizontal.theme-dark .wordmark { color: var(--fg-dark); }
+
+/* === Variant: stacked logo (emoji on top, wordmark below) === */
+.logo-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  padding: 120px;
+}
+.logo-stacked .emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 360px;
+  line-height: 1;
+}
+.logo-stacked .wordmark {
+  font-size: 140px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.logo-stacked.theme-light .wordmark { color: var(--fg-light); }
+.logo-stacked.theme-dark .wordmark { color: var(--fg-dark); }
+.logo-stacked .wordmark .llm-light {
+  font-weight: 300;
+  opacity: 0.6;
+}
+
+/* === Variant: wordmark only === */
+.wordmark-only {
+  font-size: 220px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.wordmark-only.theme-light { color: var(--fg-light); }
+.wordmark-only.theme-dark { color: var(--fg-dark); }
+.wordmark-only .llm-light {
+  font-weight: 300;
+  opacity: 0.6;
+}

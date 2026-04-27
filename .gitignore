@@ -8,6 +8,9 @@
 # .claude/commands/ и .claude/agents/ — project-level, в репе.
 .claude/settings.local.json
 
+# brand/ — symlink к node_modules не нужен в репе
+brand/node_modules
+
 # Node (infographics/duma-carousels и другие JS-проекты)
 node_modules/
 npm-debug.log*

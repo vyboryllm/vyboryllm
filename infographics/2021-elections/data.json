@@ -7,7 +7,7 @@
   "slides": [
     {
       "type": "hook",
-      "headline": "Четверть страны. Три четверти Думы.",
+      "headline": "Четверть страны. Три четверти Думы.",
       "subtitle": "За «Единую Россию» (ЕР) в 2021 проголосовали 26% от всех избирателей страны. А мандатов у неё — 72%. Большинство в парламенте собрано из четверти страны. Объясняем как. →",
       "heroStart": "26%",
       "heroEnd": "72%",
@@ -38,8 +38,16 @@
       "vote": {
         "label": "Кто как голосовал в Думе",
         "rows": [
-          { "kind": "for", "vote": "ЗА", "parties": "Единая Россия · ЛДПР · Справедливая Россия" },
-          { "kind": "against", "vote": "ПРОТИВ", "parties": "КПРФ" }
+          {
+            "kind": "for",
+            "vote": "ЗА",
+            "parties": "Единая Россия · ЛДПР · Справедливая Россия"
+          },
+          {
+            "kind": "against",
+            "vote": "ПРОТИВ",
+            "parties": "КПРФ"
+          }
         ],
         "caption": "Только КПРФ — против. «Оппозиционные» ЛДПР и СР проголосовали вместе с ЕР."
       }
@@ -102,9 +110,18 @@
       "shpilkinIntro": "Сергей Шпилькин — физик, 15 лет анализирует российские выборы по распределению голосов на участках. Это стандарт независимой проверки.",
       "pollsLabel": "Проверка через соцопросы перед выборами",
       "pollsRows": [
-        { "agency": "ВЦИОМ", "pct": "27–28%" },
-        { "agency": "Левада-центр", "pct": "27%" },
-        { "agency": "ФОМ", "pct": "~30%" }
+        {
+          "agency": "ВЦИОМ",
+          "pct": "27–28%"
+        },
+        {
+          "agency": "Левада-центр",
+          "pct": "27%"
+        },
+        {
+          "agency": "ФОМ",
+          "pct": "~30%"
+        }
       ],
       "pollsAvg": "~28%",
       "pollsAvgLabel": "Среднее",
@@ -153,32 +170,64 @@
           "label": "Реально\nза ЕР",
           "kind": "er",
           "ballots": [
-            { "type": "list", "pctNum": 13, "pct": "13%" },
-            { "type": "district", "pctNum": 13, "pct": "13%" }
+            {
+              "type": "list",
+              "pctNum": 13,
+              "pct": "13%"
+            },
+            {
+              "type": "district",
+              "pctNum": 13,
+              "pct": "13%"
+            }
           ]
         },
         {
           "label": "Приписано\nЕР",
           "kind": "anomalous",
           "ballots": [
-            { "type": "list", "pctNum": 13, "pct": "13%" },
-            { "type": "district", "pctNum": 12, "pct": "~12%" }
+            {
+              "type": "list",
+              "pctNum": 13,
+              "pct": "13%"
+            },
+            {
+              "type": "district",
+              "pctNum": 12,
+              "pct": "~12%"
+            }
           ]
         },
         {
           "label": "За другие\nпартии",
           "kind": "opposition",
           "ballots": [
-            { "type": "list", "pctNum": 26, "pct": "26%" },
-            { "type": "district", "pctNum": 27, "pct": "27%" }
+            {
+              "type": "list",
+              "pctNum": 26,
+              "pct": "26%"
+            },
+            {
+              "type": "district",
+              "pctNum": 27,
+              "pct": "27%"
+            }
           ]
         },
         {
           "label": "Не пришли\nна участки",
           "kind": "silent",
           "ballots": [
-            { "type": "list", "pctNum": 48, "pct": "48%" },
-            { "type": "district", "pctNum": 48, "pct": "48%" }
+            {
+              "type": "list",
+              "pctNum": 48,
+              "pct": "48%"
+            },
+            {
+              "type": "district",
+              "pctNum": 48,
+              "pct": "48%"
+            }
           ]
         }
       ],
