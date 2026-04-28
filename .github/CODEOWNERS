@@ -1,0 +1,5 @@
+# Code owners для vyboryllm/vyboryllm.
+# Каждый PR требует approval от code owner перед merge.
+# См. branch protection rule на main.
+
+* @kagan-roman
