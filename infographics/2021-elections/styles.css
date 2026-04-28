@@ -23,64 +23,7 @@
   color: var(--fg) !important;
 }
 
-/* ============================================================
-   ОБЩИЕ БЛОКИ
-   ============================================================ */
-
-.s-channel {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 36px var(--pad) 0;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.s-channel .brand {
-  font-size: 48px;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-  margin-right: 6px;
-  /* эмодзи рендерятся в цвете системного шрифта Apple Color Emoji */
-}
-.s-channel .tag {
-  font-weight: 800;
-  color: var(--fg);
-}
-.s-channel .spacer { flex: 1; }
-.s-channel .nn {
-  font-variant-numeric: tabular-nums;
-  color: var(--fg);
-  font-weight: 800;
-  background: var(--fg);
-  color: var(--bg);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-}
-
-.s-foot {
-  position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  bottom: 36px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 16px;
-  color: var(--muted);
-  font-weight: 500;
-}
-.s-foot .src { flex: 1; }
-.s-foot .page {
-  font-weight: 700;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
+/* .s-channel и .s-foot теперь в kit/base.css — единый брендовый шаблон. */
 
 /* ============================================================
    SLIDE: HOOK (слайд 01)

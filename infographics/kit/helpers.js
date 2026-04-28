@@ -20,3 +20,21 @@ export function inline(x) {
 export function pad2(n) {
   return String(n).padStart(2, '0');
 }
+
+/**
+ * Брендовая шапка для всех каруселей: 🗳️🧠 + VYBORY LLM + page-chip.
+ * Стили в kit/base.css (.s-channel). Канон описан в brand/README.md.
+ *
+ * @param {number} nn — номер текущего слайда (1-based).
+ * @param {number} total — всего слайдов.
+ */
+export function channelBar(nn, total) {
+  return `
+    <div class="s-channel">
+      <span class="brand">🗳️🧠</span>
+      <span>vybory</span><span class="tag">LLM</span>
+      <span class="spacer"></span>
+      <span class="nn">${nn} / ${total}</span>
+    </div>
+  `;
+}

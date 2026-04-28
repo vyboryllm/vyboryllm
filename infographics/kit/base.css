@@ -38,3 +38,64 @@ body {
   display: flex;
   flex-direction: column;
 }
+
+/* ============================================================
+   Channel bar — фирменная шапка vyboryllm.
+   Используется на всех слайдах всех каруселей. Канон: 🗳️🧠 48px +
+   «VYBORY LLM» 28px uppercase + page-chip справа. См. brand/README.md.
+   ============================================================ */
+.s-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 36px var(--pad) 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.s-channel .brand {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-right: 6px;
+}
+.s-channel .tag {
+  font-weight: 800;
+  color: var(--fg);
+}
+.s-channel .spacer { flex: 1; }
+.s-channel .nn {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   Source footer — общий нижний блок: источник + опц. номер слайда.
+   ============================================================ */
+.s-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.s-foot .src { flex: 1; }
+.s-foot .page {
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}

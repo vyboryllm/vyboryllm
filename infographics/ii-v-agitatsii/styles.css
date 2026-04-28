@@ -1,0 +1,500 @@
+/* ==========================================================================
+   ii-v-agitatsii — карусель про закон 1155581-8 «ИИ в агитации».
+   Брендовая палитра (бежево-белая + dusty rose). Channel-bar — kit/base.css.
+   Type-разводка: hook, what, asymmetry, bundle, votes, amendments, pitfall, outro.
+   ========================================================================== */
+
+:root {
+  --bg: #F5F3EE;
+  --fg: #1A1A1A;
+  --muted: #6B6B6B;
+  --accent: #B23A5C;          /* тёмная роза — основной акцент */
+  --accent-light: #E89BAB;    /* светлая роза — вторичный акцент */
+  --card: #FFFFFF;
+  --hairline: rgba(26,26,26,0.08);
+
+  /* семафор для влияния */
+  --imp-none: rgba(26,26,26,0.06);
+  --imp-low: rgba(232,155,171,0.35);
+  --imp-max: var(--accent);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+.slide { background: var(--bg); color: var(--fg); }
+
+/* ===== Универсальные блоки ===== */
+.body { padding: 0 var(--pad); flex: 1; display: flex; flex-direction: column; }
+
+.eyebrow {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 24px;
+}
+
+.headline {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin-top: 14px;
+  white-space: pre-line;
+}
+.headline.small { font-size: 60px; }
+
+.subtitle {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+  opacity: 0.78;
+  margin-top: 22px;
+  max-width: 880px;
+}
+
+.s-foot { font-size: 16px; }
+
+/* ============================================================
+   HOOK
+   ============================================================ */
+.slide[data-type="hook"] .body { padding: 0 var(--pad) var(--pad); justify-content: flex-start; gap: 0; }
+.slide[data-type="hook"] .hook-mark {
+  margin-top: auto;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.slide[data-type="hook"] .big-num {
+  font-size: 168px;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.slide[data-type="hook"] .big-lbl {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.65;
+}
+
+/* ============================================================
+   WHAT — нумерованный список положений
+   ============================================================ */
+.slide[data-type="what"] .items {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.slide[data-type="what"] .item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 22px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 3px 10px rgba(0,0,0,0.04);
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="what"] .item .n {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.slide[data-type="what"] .item .t {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.slide[data-type="what"] .item .nt {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ============================================================
+   ASYMMETRY — таблица влияния
+   ============================================================ */
+.slide[data-type="asymmetry"] .rows {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.slide[data-type="asymmetry"] .row {
+  display: grid;
+  grid-template-columns: 220px 1fr 160px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--card);
+  border-radius: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="asymmetry"] .row.imp-none { background: var(--imp-none); box-shadow: none; }
+.slide[data-type="asymmetry"] .row.imp-low  { background: var(--imp-low); }
+.slide[data-type="asymmetry"] .row.imp-max  {
+  background: var(--imp-max);
+  color: #FFFFFF;
+}
+.slide[data-type="asymmetry"] .row.imp-max .archive,
+.slide[data-type="asymmetry"] .row.imp-max .label-pill { color: #FFFFFF; }
+
+.slide[data-type="asymmetry"] .party {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.slide[data-type="asymmetry"] .archive {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg);
+  opacity: 0.85;
+}
+.slide[data-type="asymmetry"] .label-pill {
+  justify-self: end;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: rgba(255,255,255,0.18);
+}
+.slide[data-type="asymmetry"] .row.imp-none .label-pill {
+  background: rgba(26,26,26,0.06);
+  color: var(--muted);
+}
+.slide[data-type="asymmetry"] .row.imp-low .label-pill {
+  background: rgba(255,255,255,0.5);
+  color: var(--fg);
+}
+
+/* ============================================================
+   BUNDLE — две колонки (ИИ + ДЭГ)
+   ============================================================ */
+.slide[data-type="bundle"] .columns {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+.slide[data-type="bundle"] .col {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+}
+.slide[data-type="bundle"] .col.col-accent {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.slide[data-type="bundle"] .col-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.slide[data-type="bundle"] .col-lines {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.slide[data-type="bundle"] .col-line {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.slide[data-type="bundle"] .col-line .b {
+  font-weight: 900;
+  color: var(--accent);
+}
+.slide[data-type="bundle"] .col.col-accent .col-line .b { color: #FFFFFF; }
+
+.slide[data-type="bundle"] .equals {
+  margin-top: 18px;
+  font-size: 64px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.04em;
+}
+.slide[data-type="bundle"] .equals .one {
+  color: var(--accent);
+}
+
+/* ============================================================
+   VOTES — три раунда + строка по фракциям
+   ============================================================ */
+.slide[data-type="votes"] .rounds {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+.slide[data-type="votes"] .round {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align: left;
+}
+.slide[data-type="votes"] .round .lbl {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.slide[data-type="votes"] .round .date {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.slide[data-type="votes"] .round .yes {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.slide[data-type="votes"] .round .ext {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.slide[data-type="votes"] .factions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.slide[data-type="votes"] .faction {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 22px;
+  background: var(--card);
+  border-radius: 14px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="votes"] .faction .fname {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.slide[data-type="votes"] .vote-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.slide[data-type="votes"] .vote-pill.v-yes  { background: rgba(26,26,26,0.08); color: var(--muted); }
+.slide[data-type="votes"] .vote-pill.v-no   { background: var(--accent); color: #FFFFFF; }
+.slide[data-type="votes"] .vote-pill.v-abs  { background: var(--accent-light); color: var(--fg); }
+
+/* ============================================================
+   AMENDMENTS — список с зачёркиванием
+   ============================================================ */
+.slide[data-type="amendments"] .badge {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.slide[data-type="amendments"] .am-list {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.slide[data-type="amendments"] .am {
+  display: grid;
+  grid-template-columns: 80px 1fr 32px;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 22px;
+  background: var(--card);
+  border-radius: 14px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="amendments"] .am.key { background: rgba(178,58,92,0.08); border: 2px solid var(--accent); }
+.slide[data-type="amendments"] .am .num {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+.slide[data-type="amendments"] .am .text {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  color: var(--fg);
+}
+.slide[data-type="amendments"] .am .x {
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* ============================================================
+   PITFALL — цитата
+   ============================================================ */
+.slide[data-type="pitfall"] .quote-box {
+  margin-top: 30px;
+  padding: 36px 38px;
+  background: var(--card);
+  border-left: 8px solid var(--accent);
+  border-radius: 0 22px 22px 0;
+}
+.slide[data-type="pitfall"] .q-mark {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 0.6;
+  color: var(--accent);
+  letter-spacing: -0.05em;
+}
+.slide[data-type="pitfall"] .q-text {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+.slide[data-type="pitfall"] .q-attr {
+  margin-top: 22px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.slide[data-type="pitfall"] .pf-foot {
+  margin-top: 36px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--fg);
+  opacity: 0.8;
+  max-width: 880px;
+}
+
+/* ============================================================
+   OUTRO
+   ============================================================ */
+.slide[data-type="outro"] .points {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.slide[data-type="outro"] .point {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 22px;
+  background: var(--card);
+  border-radius: 16px;
+}
+.slide[data-type="outro"] .point .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+}
+.slide[data-type="outro"] .point .pt {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.slide[data-type="outro"] .point .pn {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.slide[data-type="outro"] .cta {
+  margin-top: auto;
+  padding: 22px 28px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 18px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.slide[data-type="outro"] .cta .ref {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.85;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0;
+}

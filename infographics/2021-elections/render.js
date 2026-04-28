@@ -2,24 +2,13 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { renderCarousel } from '../kit/runner.js';
-import { esc, inline, pad2 } from '../kit/helpers.js';
+import { esc, inline, pad2, channelBar } from '../kit/helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const DATA = join(__dirname, 'data.json');
 const TEMPLATE_PATH = join(__dirname, 'template.html');
 const OUT_DIR = join(ROOT, 'publications', '2021-elections');
-
-function channelBar(nn, total) {
-  return `
-    <div class="s-channel">
-      <span class="brand">🗳️🧠</span>
-      <span>vybory</span><span class="tag">LLM</span>
-      <span class="spacer"></span>
-      <span class="nn">${nn} / ${total}</span>
-    </div>
-  `;
-}
 
 function footer(src, nn, total) {
   return `
