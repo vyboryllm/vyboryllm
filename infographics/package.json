@@ -9,7 +9,8 @@
     "duma-parties:pirate": "THEME=pirate node duma-parties/render.js",
     "duma-parties:parse": "node duma-parties/parse.js",
     "2021-elections": "node 2021-elections/render.js",
-    "all": "npm run duma-parties && npm run 2021-elections"
+    "ii-v-agitatsii": "node ii-v-agitatsii/render.js",
+    "all": "npm run duma-parties && npm run 2021-elections && npm run ii-v-agitatsii"
   },
   "dependencies": {
     "puppeteer": "^24.15.0"
