@@ -79,8 +79,36 @@ Wordmark — `vybory` (жирно) + `llm` (тонко). Контраст вес
 
 Шрифты — system stack (`-apple-system`, `SF Pro Display`, `Inter`, `Helvetica Neue`...). Без зависимостей от веб-фонтов.
 
+## Channel-bar — фирменная шапка каруселей
+
+Единый брендовый header, обязательный для каждого слайда любой карусели в `infographics/`. Канон зафиксирован в `infographics/kit/base.css` (стили) и `infographics/kit/helpers.js` (`channelBar(nn, total)`).
+
+```
+🗳️🧠  VYBORY LLM                                  1 / 8
+└─emoji─┘└─wordmark────┘                          └─chip─┘
+ 48px    28px upper                                16px
+                                                  bg=fg, fg=bg
+```
+
+Свойства:
+- Эмоджи **48px** (Apple Color Emoji + fallbacks).
+- Wordmark **28px**, `font-weight: 700`, `text-transform: uppercase`, `letter-spacing: 0.04em`. Цвет `--muted`. Тег `LLM` — `font-weight: 800`, цвет `--fg` (контраст с muted).
+- Page-chip справа: 16px, чёрный фон (`var(--fg)`), цвет фона страницы (`var(--bg)`), pill-форма.
+- Padding контейнера: `36px var(--pad) 0`.
+
+Реализация — одна строка в render.js карусели:
+```js
+import { channelBar } from '../kit/helpers.js';
+// ...
+root.innerHTML = `${channelBar(nn, total)} <slide content>`;
+```
+
+Не дублировать стили локально и не заменять wordmark на «vyboryllm» (нижний регистр) — это путает с full-color logo в `exports/`. Wordmark в каруселях — уникальный режим (UPPERCASE с тегом-акцентом), wordmark в logo-ассетах — другой режим (lowercase + thin `llm`).
+
 ## См. также
 
 - [`docs/brand.md`](../docs/brand.md) — голос проекта, тон, что НЕ делать словом.
 - [`docs/manifest.md`](../docs/manifest.md) — позиция и обещания.
-- [`infographics/2021-elections/`](../infographics/2021-elections/) — карусели, использующие тот же визуальный язык.
+- [`infographics/kit/base.css`](../infographics/kit/base.css) — `.s-channel` и `.s-foot`.
+- [`infographics/kit/helpers.js`](../infographics/kit/helpers.js) — `channelBar()`.
+- [`infographics/2021-elections/`](../infographics/2021-elections/) и [`infographics/duma-parties/`](../infographics/duma-parties/) — обе карусели используют общий channel-bar.
