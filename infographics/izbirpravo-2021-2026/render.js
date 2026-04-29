@@ -8,9 +8,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const DATA = join(__dirname, 'data.json');
 const TEMPLATE_PATH = join(__dirname, 'template.html');
-const OUT_DIR = join(ROOT, 'publications', 'ii-v-agitatsii');
-
-const VOTE_CLASS = { 'За': 'v-yes', 'Против': 'v-no', 'Возд.': 'v-abs' };
+const OUT_DIR = join(ROOT, 'publications', 'izbirpravo-2021-2026');
 
 function head(s) {
   return `
@@ -26,8 +24,8 @@ function renderHook(s, nn, total) {
     <div class="body">
       ${head(s)}
       <div class="hook-mark">
-        <div class="big-lbl">Номер законопроекта</div>
-        <div class="big-num">1155581-8</div>
+        <div class="big-lbl">${esc(s.bigLabel)}</div>
+        <div class="big-num">${esc(s.bigNum)}</div>
       </div>
     </div>
   `;
@@ -70,9 +68,39 @@ function renderAsymmetry(s, nn, total) {
 }
 
 function renderBundle(s, nn, total) {
-  const lines = (block, accent) => block.lines.map((line, i) => `
+  if (s.groups) {
+    const renderInner = (g) => {
+      if (g.subgroups) {
+        return `<div class="g-subs">${g.subgroups.map((sg) => `
+          <div class="g-sub">
+            <div class="g-sub-head"><span class="g-sub-title">${esc(sg.title)}</span><span class="g-sub-count">${esc(sg.count)}</span></div>
+            <div class="g-laws">${sg.laws.map((l) => `<div class="g-law">${esc(l)}</div>`).join('')}</div>
+          </div>
+        `).join('')}</div>`;
+      }
+      return `<div class="g-laws">${g.laws.map((l) => `<div class="g-law">${esc(l)}</div>`).join('')}</div>`;
+    };
+    const groups = s.groups.map((g) => `
+      <div class="group ${g.tone === 'accent' ? 'group-accent' : ''}">
+        <div class="g-head">
+          <div class="g-title">${esc(g.title)}</div>
+          <div class="g-count">${esc(g.count)}</div>
+        </div>
+        ${renderInner(g)}
+      </div>
+    `).join('');
+    return `
+      ${channelBar(nn, total)}
+      <div class="body">
+        ${head({ ...s, headlineSmall: true })}
+        <div class="groups">${groups}</div>
+      </div>
+    `;
+  }
+  const lines = (block) => block.lines.map((line, i) => `
     <div class="col-line"><span class="b">${i + 1}</span><span>${esc(line)}</span></div>
   `).join('');
+  const equals = s.equals ?? '+ = один пакет';
   return `
     ${channelBar(nn, total)}
     <div class="body">
@@ -84,10 +112,10 @@ function renderBundle(s, nn, total) {
         </div>
         <div class="col col-accent">
           <div class="col-title">${esc(s.right.title)}</div>
-          <div class="col-lines">${lines(s.right, true)}</div>
+          <div class="col-lines">${lines(s.right)}</div>
         </div>
       </div>
-      <div class="equals"><span class="one">+</span> = один пакет</div>
+      <div class="equals">${esc(equals)}</div>
     </div>
   `;
 }
@@ -97,14 +125,14 @@ function renderVotes(s, nn, total) {
     <div class="round">
       <div class="lbl">${esc(r.label)}</div>
       <div class="date">${esc(r.date)}</div>
-      <div class="yes">${r.yes}</div>
-      <div class="ext">против ${r.no} · возд. ${r.abs}</div>
+      <div class="yes">${esc(r.yes)}</div>
+      <div class="ext">${esc(r.ext)}</div>
     </div>
   `).join('');
   const factions = s.factions.map((f) => `
     <div class="faction">
       <div class="fname">${esc(f.name)}</div>
-      <div class="vote-pill ${VOTE_CLASS[f.vote] ?? 'v-yes'}">${esc(f.vote)}</div>
+      <div class="vote-pill ${f.tone ? 'v-' + f.tone : 'v-yes'}">${esc(f.vote)}</div>
     </div>
   `).join('');
   return `
@@ -132,7 +160,7 @@ function renderAmendments(s, nn, total) {
     ${channelBar(nn, total)}
     <div class="body">
       ${head({ ...s, headlineSmall: true })}
-      <div class="badge">Все 7 отклонены</div>
+      <div class="badge">${esc(s.badge ?? 'Все отклонены')}</div>
       <div class="am-list">${rows}</div>
     </div>
   `;
@@ -196,8 +224,10 @@ async function renderSlide(page, slide, nn, total) {
     const root = document.getElementById('slide');
     root.className = 'slide';
     root.dataset.type = data.type;
+    if (data.density) root.dataset.density = data.density;
+    else delete root.dataset.density;
     root.innerHTML = data.html;
-  }, { type: slide.type, html });
+  }, { type: slide.type, html, density: slide.density ?? null });
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -213,7 +243,7 @@ async function main() {
     slides: data.slides,
     getFilename: slugForSlide,
     renderSlide,
-    label: 'ii-v-agitatsii',
+    label: 'izbirpravo-2021-2026',
   });
 }
 

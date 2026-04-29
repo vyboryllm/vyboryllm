@@ -1,0 +1,478 @@
+/* ==========================================================================
+   vpn-trafik-partii — карусель про реакции 5 партий на платный VPN-трафик.
+   Палитра: каждый слайд партии целиком в её брендовых цветах
+   (--bg/--fg/--accent переопределяются на root через render.js).
+
+   Партийный слайд строится на нарративном противопоставлении:
+   ┌── ЧТО ГОВОРЯТ ──────────────────┐
+   │  (спикеры с цитатами)            │
+   ├── ЧТО СДЕЛАЛИ ──────────────────┤
+   │  (action-value + контекст + история) │
+   └─────────────────────────────────┘
+   Оба блока сопоставимого веса. Минимальный смысловой текст — 20px.
+
+   Типы: hook · party · outro.
+   ========================================================================== */
+
+:root {
+  --bg: #F5F3EE;
+  --fg: #1A1A1A;
+  --muted: #6B6B6B;
+  --accent: #B23A5C;
+  --card: #FFFFFF;
+
+  /* Содержательные тоны для голосования */
+  --supported-bg: #0B7A3B; --supported-fg: #FFFFFF; /* зелёный — поддержали */
+  --blocked-bg: #B3261E;   --blocked-fg: #FFFFFF;   /* красный — заблокировали */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+.slide { background: var(--bg); color: var(--fg); }
+
+/* ===== Универсальные блоки ===== */
+.body { padding: 0 var(--pad) var(--pad); flex: 1; display: flex; flex-direction: column; }
+
+.eyebrow {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 24px;
+}
+
+.headline {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin-top: 14px;
+  white-space: pre-line;
+}
+.headline.small { font-size: 44px; line-height: 1.05; }
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+  opacity: 0.85;
+  margin-top: 22px;
+  max-width: 920px;
+}
+
+/* ============================================================
+   HOOK (intro)
+   ============================================================ */
+.slide[data-type="hook"] .body { padding: 0 var(--pad) var(--pad); justify-content: flex-start; gap: 0; }
+.slide[data-type="hook"] .headline { font-size: 76px; }
+.slide[data-type="hook"] .hook-mark {
+  margin-top: auto;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.slide[data-type="hook"] .big-num {
+  font-size: 168px;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.slide[data-type="hook"] .big-lbl {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.7;
+}
+.slide[data-type="hook"] .big-foot {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--fg);
+  opacity: 0.78;
+  max-width: 880px;
+}
+
+/* Vote breakdown — три плашки голосов на hook-слайде */
+.slide[data-type="hook"] .vote-breakdown {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.slide[data-type="hook"] .vb-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 22px 28px;
+  border-radius: 18px;
+}
+.slide[data-type="hook"] .vb-row[data-tone="skip"] {
+  background: rgba(26,26,26,0.07);
+}
+.slide[data-type="hook"] .vb-row[data-tone="blocked"] {
+  background: rgba(179,38,30,0.10);
+  border: 2px solid rgba(179,38,30,0.35);
+}
+.slide[data-type="hook"] .vb-row[data-tone="supported"] {
+  background: rgba(11,122,59,0.10);
+  border: 2px solid rgba(11,122,59,0.35);
+}
+.slide[data-type="hook"] .vb-num {
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.slide[data-type="hook"] .vb-row[data-tone="skip"] .vb-num { font-size: 120px; color: var(--fg); }
+.slide[data-type="hook"] .vb-row[data-tone="blocked"] .vb-num { color: #B3261E; }
+.slide[data-type="hook"] .vb-row[data-tone="supported"] .vb-num { color: #0B7A3B; }
+.slide[data-type="hook"] .vb-label {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  line-height: 1.15;
+}
+.slide[data-type="hook"] .vb-note {
+  margin-top: 4px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg);
+  opacity: 0.7;
+}
+.slide[data-type="hook"] .vb-foot {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.55;
+  text-align: right;
+}
+
+/* ============================================================
+   PARTY — целиком в брендовом цвете партии
+   ============================================================ */
+.slide[data-type="party"] {
+  background: var(--bg);
+  color: var(--fg);
+}
+.slide[data-type="party"] .body {
+  padding: 0 var(--pad) var(--pad);
+  gap: 0;
+}
+
+/* Шапка: название + тэг + сюжетный headline */
+.slide[data-type="party"] .party-name {
+  margin-top: 8px;
+  font-size: 92px;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.slide[data-type="party"] .party-name.long  { font-size: 68px; letter-spacing: -0.035em; }
+.slide[data-type="party"] .party-name.x-long { font-size: 54px; letter-spacing: -0.03em; line-height: 0.96; }
+
+.slide[data-type="party"] .party-tag {
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.78;
+}
+
+.slide[data-type="party"] .party-headline {
+  margin-top: 18px;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+/* ====== Section labels — "ЧТО ГОВОРЯТ" / "КАК ГОЛОСУЮТ" ====== */
+.slide[data-type="party"] .section-label {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.78;
+  margin-top: 22px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.slide[data-type="party"] .section-label::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: color-mix(in srgb, var(--fg) 32%, transparent);
+}
+
+/* ====== Block "Что говорят" — спикеры (РАСТЯГИВАЮТСЯ на всё доступное место) ====== */
+.slide[data-type="party"] .speakers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="party"] .speaker {
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  border-left: 6px solid var(--fg);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 22px;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.slide[data-type="party"] .sp-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+.slide[data-type="party"] .sp-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.slide[data-type="party"] .sp-role {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.slide[data-type="party"] .sp-quote {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.slide[data-type="party"] .sp-quote::before { content: '«'; color: var(--fg); opacity: 0.55; margin-right: 2px; }
+.slide[data-type="party"] .sp-quote::after  { content: '»'; color: var(--fg); opacity: 0.55; margin-left: 2px; }
+.slide[data-type="party"] .sp-context {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+  opacity: 0.85;
+}
+
+/* Когда спикер один — занимает всё пространство секции, шрифт крупнее.
+   Контент по центру растянутой карточки, никакой синей пустоты. */
+.slide[data-type="party"] .speakers > .speaker:only-child {
+  padding: 32px 36px;
+  gap: 16px;
+}
+.slide[data-type="party"] .speakers > .speaker:only-child .sp-name { font-size: 26px; }
+.slide[data-type="party"] .speakers > .speaker:only-child .sp-role { font-size: 18px; }
+.slide[data-type="party"] .speakers > .speaker:only-child .sp-quote { font-size: 38px; line-height: 1.2; }
+.slide[data-type="party"] .speakers > .speaker:only-child .sp-context { font-size: 24px; }
+
+/* ====== Block "Как голосуют" — vote + actions ====== */
+.slide[data-type="party"] .vote-block {
+  margin-top: 0;
+  padding: 24px 28px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.slide[data-type="party"] .vote-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.slide[data-type="party"] .vote-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.slide[data-type="party"] .vote-date {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.75;
+  line-height: 1.2;
+}
+.slide[data-type="party"] .vote-question {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fg);
+}
+.slide[data-type="party"] .vote-value {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  padding: 24px 36px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.slide[data-type="party"] .vote-value.long { font-size: 44px; padding: 22px 28px; }
+
+.slide[data-type="party"][data-stance="supported"] .vote-value {
+  background: var(--supported-bg);
+  color: var(--supported-fg);
+}
+.slide[data-type="party"][data-stance="blocked"] .vote-value {
+  background: var(--blocked-bg);
+  color: var(--blocked-fg);
+}
+.slide[data-type="party"] .vote-note {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--fg);
+  opacity: 0.85;
+  line-height: 1.35;
+}
+
+/* Список действий идёт ВНУТРИ vote-block (потому что это часть «как голосуют») */
+.slide[data-type="party"] .actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 2px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  margin-top: 4px;
+}
+.slide[data-type="party"] .action {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--fg);
+  opacity: 0.92;
+  padding-left: 24px;
+  position: relative;
+}
+.slide[data-type="party"] .action::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+/* Anchor — инверсная плашка */
+.slide[data-type="party"] .anchor {
+  margin-top: 18px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   OUTRO
+   ============================================================ */
+.slide[data-type="outro"] .points {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.slide[data-type="outro"] .point {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 24px;
+  background: var(--card);
+  border-radius: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide[data-type="outro"] .point .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+}
+.slide[data-type="outro"] .point .pt {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.slide[data-type="outro"] .point .pn {
+  margin-top: 6px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.slide[data-type="outro"] .cta {
+  margin-top: 18px;
+  padding: 22px 28px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 18px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.slide[data-type="outro"] .cta .ref {
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0.92;
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0;
+}
